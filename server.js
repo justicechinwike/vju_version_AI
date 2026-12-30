@@ -33,13 +33,16 @@ app.use(session({
 // Register application routes.
 app.use(routes);
 
-// Verify database connectivity before starting the HTTP server.
+// Verify database connectivity and the authentication schema before starting the HTTP server.
 async function start() {
   try {
-    await db.query("SELECT 1");
-    console.log("PostgreSQL connection verified");
+    await db.query("SELECT 1 FROM users LIMIT 0");
+    console.log("PostgreSQL connection and authentication schema verified");
   } catch (error) {
-    console.warn("PostgreSQL unavailable:", error.message);
+    const details = [error.code, error.message].filter(Boolean).join(": ") || String(error);
+    console.error("PostgreSQL connection or authentication schema check failed; server was not started:", details);
+    process.exitCode = 1;
+    return;
   }
 
   const port = Number(process.env.PORT || 3000);

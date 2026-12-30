@@ -11,10 +11,10 @@ VJU Vision AI is an MVC web application for authorized educational chart and scr
 
 1. Copy `.env.example` to `.env`.
 2. Update the PostgreSQL credentials.
-3. Create the database: `CREATE DATABASE vju_vision_ai;`
-4. Run `database/rebuild.sql` in PostgreSQL.
+3. Start PostgreSQL and create the database: `CREATE DATABASE vju_vision_ai;`
+4. Run `database/rebuild.sql` in the database.
 5. Run `pnpm install`.
-6. Run `pnpm start`.
+6. Run `pnpm start`. The server verifies that PostgreSQL is reachable and the `users` table exists before listening.
 7. Open `http://localhost:3000/register`.
 
 ## Database rebuild
