@@ -12,6 +12,10 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
         password: document.getElementById("password").value
       })
     });
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
+      throw new Error(`Login service returned an unexpected response (HTTP ${response.status}). Open the app using the URL printed by the server.`);
+    }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Login failed.");
     window.location.href = "/dashboard";

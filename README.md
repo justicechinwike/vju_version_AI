@@ -15,7 +15,7 @@ VJU Vision AI is an MVC web application for authorized educational chart and scr
 4. Run `database/rebuild.sql` in the database.
 5. Run `pnpm install`.
 6. Run `pnpm start`. The server verifies that PostgreSQL is reachable and the `users` table exists before listening.
-7. Open `http://localhost:3000/register`.
+7. Open `http://localhost:<PORT>/login`, using the `PORT` value from `.env` (defaults to `3000`).
 
 ## Database rebuild
 
