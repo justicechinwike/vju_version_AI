@@ -14,7 +14,7 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
     });
     const contentType = response.headers.get("content-type") || "";
     if (!contentType.toLowerCase().includes("application/json")) {
-      throw new Error(`Login service returned an unexpected response (HTTP ${response.status}). Open the app using the URL printed by the server.`);
+      throw new Error(`Login service returned an unexpected response (HTTP ${response.status}). Please try again later or contact the service administrator.`);
     }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Login failed.");

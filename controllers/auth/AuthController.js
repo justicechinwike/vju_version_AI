@@ -17,7 +17,7 @@ exports.registerPage = (req, res) => {
 exports.register = async (req, res) => {
   try {
     // Validate required registration fields.
-    const { fullName, email, password, confirmPassword, country, terms } = req.body;
+    const { fullName, email, password, confirmPassword, country, terms } = req.body || {};
     if (!fullName || !email || !password || !confirmPassword) {
       return res.status(400).json({ error: "All required registration fields must be provided." });
     }
@@ -57,7 +57,7 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
   try {
     // Read login fields.
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password are required." });
     }

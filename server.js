@@ -33,6 +33,22 @@ app.use(session({
 // Register application routes.
 app.use(routes);
 
+// Keep unexpected API failures in JSON format instead of Express's HTML error page.
+app.use((error, req, res, next) => {
+  if (!req.path.startsWith("/api/")) return next(error);
+  if (res.headersSent) return next(error);
+
+  const status = Number.isInteger(error.status) && error.status >= 400 && error.status < 500
+    ? error.status
+    : 500;
+  if (status === 500) {
+    console.error("Unhandled API request failed:", error.message);
+  }
+  return res.status(status).json({
+    error: status === 400 ? "The request body is invalid." : "The request could not be completed."
+  });
+});
+
 // Verify database connectivity and the authentication schema before starting the HTTP server.
 async function start() {
   try {
