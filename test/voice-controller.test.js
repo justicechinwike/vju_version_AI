@@ -123,3 +123,33 @@ test("live voice session limits repeated session creation per user", async (t) =
 
   assert.deepEqual(statuses, [201, 201, 201, 201, 201, 429]);
 });
+
+test("live voice session explains OpenAI quota errors without leaking provider details", async (t) => {
+  const originalKey = process.env.OPENAI_API_KEY;
+  const originalFetch = global.fetch;
+  process.env.OPENAI_API_KEY = "server-test-key";
+  global.fetch = async () => ({
+    ok: false,
+    status: 429,
+    headers: { get: () => null },
+    json: async () => ({
+      error: {
+        type: "insufficient_quota",
+        code: "insufficient_quota",
+        message: "provider detail that must not reach the client"
+      }
+    })
+  });
+  t.after(() => {
+    if (originalKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = originalKey;
+    global.fetch = originalFetch;
+  });
+
+  const response = createResponse();
+  await voiceController.createLiveSession(createRequest({ userId: `quota-${Date.now()}` }), response);
+
+  assert.equal(response.statusCode, 429);
+  assert.match(response.body.error, /billing, available credits, and project usage limits/);
+  assert.doesNotMatch(response.body.error, /provider detail/);
+});

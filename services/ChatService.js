@@ -1,6 +1,7 @@
 const OPENAI_CHAT_COMPLETIONS_URL = "https://api.openai.com/v1/chat/completions";
 const SYSTEM_PROMPT = "You are VJUTECH, an educational market-analysis assistant. Explain chart concepts, indicators, timeframes, and recognized market terminology clearly. Do not provide personalized financial advice, live buy or sell instructions, or claims of guaranteed returns. State uncertainty and limitations when relevant.";
 const MAX_CONTEXT_MESSAGES = 20;
+const openAIProviderError = require("./OpenAIProviderError");
 
 function serviceError(message, statusCode) {
   const error = new Error(message);
@@ -54,8 +55,13 @@ exports.generateAssistantResponse = async (messages) => {
   }
 
   if (!response.ok) {
-    console.error("AI provider rejected the request with status:", response.status);
-    throw serviceError("The AI service could not process the message. Check the provider configuration and try again.", 502);
+    const providerError = openAIProviderError.fromResponse(response.status, payload, "chat");
+    console.error("OpenAI chat request rejected:", {
+      status: response.status,
+      code: providerError.code,
+      type: providerError.type
+    });
+    throw serviceError(providerError.message, providerError.statusCode);
   }
 
   const answer = payload.choices?.[0]?.message?.content;

@@ -1,6 +1,7 @@
 // Load the PostgreSQL pool.
 const db = require("../../database/connect");
 const { createHmac } = require("node:crypto");
+const openAIProviderError = require("../../services/OpenAIProviderError");
 
 const LIVE_SESSION_URL = "https://api.openai.com/v1/live/sessions";
 const LIVE_SESSION_INSTRUCTIONS = "You are VJUTECH, an educational voice assistant. Answer clearly and concisely about the user's question and any app or screen they explicitly chose to share. Be honest about uncertainty and visual limitations. Do not provide personalized financial advice, live buy or sell instructions, or promises of returns.";
@@ -105,8 +106,17 @@ exports.createLiveSession = async (req, res) => {
   }
 
   if (!providerResponse.ok) {
-    console.error("OpenAI live-session request returned status:", providerResponse.status);
-    return respond(res, 502, { error: "Voice service could not start a session. Check the API key and Live API access." });
+    const providerError = openAIProviderError.fromResponse(providerResponse.status, session, "voice");
+    console.error("OpenAI live-session request rejected:", {
+      status: providerResponse.status,
+      code: providerError.code,
+      type: providerError.type
+    });
+    if (providerResponse.status === 429) {
+      const retryAfter = providerResponse.headers.get("retry-after");
+      if (retryAfter && /^\d+$/.test(retryAfter)) res.set("Retry-After", retryAfter);
+    }
+    return respond(res, providerError.statusCode, { error: providerError.message });
   }
   if (typeof session.transport?.sdp !== "string" || !session.transport.sdp.trim()) {
     return respond(res, 502, { error: "Voice service returned an incomplete session response." });

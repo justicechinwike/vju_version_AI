@@ -72,3 +72,32 @@ test("AI chat surfaces provider failures without leaking provider details", asyn
     (error) => error.statusCode === 502 && !error.message.includes("sensitive provider detail")
   );
 });
+
+test("AI chat explains when the provider project has run out of quota", async (t) => {
+  const originalKey = process.env.OPENAI_API_KEY;
+  const originalFetch = global.fetch;
+  process.env.OPENAI_API_KEY = "test-key";
+  global.fetch = async () => ({
+    ok: false,
+    status: 429,
+    json: async () => ({
+      error: {
+        type: "insufficient_quota",
+        code: "insufficient_quota",
+        message: "provider detail that must not reach the client"
+      }
+    })
+  });
+  t.after(() => {
+    if (originalKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = originalKey;
+    global.fetch = originalFetch;
+  });
+
+  await assert.rejects(
+    chatService.generateAssistantResponse([{ role: "user", content: "Hello" }]),
+    (error) => error.statusCode === 429 &&
+      /billing, available credits, and project usage limits/.test(error.message) &&
+      !error.message.includes("provider detail")
+  );
+});

@@ -282,7 +282,7 @@ async function checkVoiceAvailability() {
     const data = await requestJson("/api/voice/status");
     startVoiceButton.disabled = !data.configured;
     setVoiceStatus(data.configured
-      ? "Voice chat is ready. Start it, then choose an app to share or talk without screen sharing."
+      ? "API key is configured. Starting voice will check Live API access and available quota."
       : "Voice chat is not configured. Set OPENAI_API_KEY on the server and restart the app.");
   } catch (error) {
     startVoiceButton.disabled = true;
