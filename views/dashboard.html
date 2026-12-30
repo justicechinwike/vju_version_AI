@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VJU Vision AI Command Centre</title>
   <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
 </head>
-<body>
+<body class="dashboard-page">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-orb">J</div><div><strong>JARVIS</strong><small>COMMAND CENTER</small></div></div>
+    <div class="brand"><div class="brand-orb">V</div><div><strong>VJUTECH</strong><small>COMMAND CENTER</small></div></div>
     <nav>
       <a class="active" href="/dashboard"><span>▦</span> Command Center</a>
       <a href="/ai-chat"><span>◉</span> AI Core</a>
@@ -21,7 +22,7 @@
       <a href="/screen-assistant"><span>⌁</span> Tools &amp; Skills <b>18</b></a>
       <a href="/settings"><span>⚙</span> Workflows</a>
     </nav>
-    <div class="voice-status"><span>VOICE STATUS</span><i></i><button id="micButton" title="Microphone">◉</button><small>Tap to Speak</small></div>
+    <div class="voice-status"><span>VOICE STATUS</span><i></i><button id="micButton" title="Open voice chat and app sharing">◉</button><small>Tap to Speak</small></div>
     <button class="focus-button">⚡ Focus Mode</button>
   </aside>
 
@@ -30,8 +31,8 @@
       <div class="status">SYSTEM STATUS <strong><i></i> OPTIMAL</strong></div>
       <time><strong id="clock">11:18:21 am</strong><small id="date">Monday, 16 June 2026</small></time>
       <div class="tools">
-        <button class="search">⌕ <span>Search</span></button>
-        <button>+</button><button>▦</button><button>♚</button><button>⚙</button>
+        <button class="search" data-title="Search the dashboard">⌕ <span>Search</span></button>
+        <button data-title="Create a new item">+</button><button data-title="Open calendar">▦</button><button data-title="Open administration">♚</button><button data-title="Open settings">⚙</button>
         <div class="operator">Operator<br><small id="userName">GV Admin</small></div>
       </div>
     </header>
@@ -52,7 +53,7 @@
       <section class="hero">
         <div class="orbital">
           <div class="orbit ring-one"></div><div class="orbit ring-two"></div>
-          <div class="hero-title"><strong>J A R V I S</strong><span>AI CORE</span><small>v3.0.0</small></div>
+          <div class="hero-title"><strong>VJUTECH</strong><span>AI CORE</span><small>v3.0.0</small></div>
         </div>
       </section>
 
@@ -89,7 +90,7 @@
         <h2>QUICK COMMANDS</h2>
         <a href="/screen-assistant">＋ Start New Task</a>
         <a href="/reports">▦ Open Calendar</a>
-        <a href="/ai-chat">○ Start Voice Chat</a>
+        <a href="/screen-assistant" title="Start voice chat and optionally share an app">○ Start Voice Chat</a>
         <a href="/learning">▷ Run Workflow</a>
       </section>
 
@@ -117,7 +118,7 @@
 
     <footer class="command-bar">
       <div class="history-users"><i>◉</i><i>✣</i><i>◈</i></div>
-      <button id="talkButton"><i>◉</i><span>TALK TO JARVIS<small>I am listening...</small></span></button>
+      <button id="talkButton"><i>◉</i><span>TALK TO VJUTECH<small>I am listening...</small></span></button>
       <button class="briefing">▷ <span>Executing Briefing</span></button>
     </footer>
   </main>

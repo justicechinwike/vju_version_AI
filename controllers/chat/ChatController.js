@@ -1,5 +1,7 @@
 // Load the PostgreSQL pool.
 const db = require("../../database/connect");
+// Load the AI response provider.
+const chatService = require("../../services/ChatService");
 
 // List conversations belonging to the authenticated user.
 exports.list = async (req, res) => {
@@ -47,6 +49,7 @@ exports.message = async (req, res) => {
   try {
     const text = String(req.body.message || "").trim();
     if (!text) return res.status(400).json({ error: "A message is required." });
+    if (text.length > 4000) return res.status(400).json({ error: "Messages must be 4,000 characters or fewer." });
     const existing = await db.query(
       "SELECT * FROM conversations WHERE id=$1 AND user_id=$2 LIMIT 1",
       [req.params.id, req.session.user.id]
@@ -54,12 +57,13 @@ exports.message = async (req, res) => {
     if (!existing.rows[0]) return res.status(404).json({ error: "Conversation was not found." });
 
     const messages = Array.isArray(existing.rows[0].messages) ? existing.rows[0].messages : [];
-    const prohibited = /\b(buy|sell|enter|exit)\b.*\b(now|immediately|position)\b/i.test(text);
-    const answer = prohibited
-      ? "I can explain the relevant market concepts and risks, but I cannot provide a personalized live buy or sell instruction."
-      : "This is an educational response. Please verify the chart values and use the recognition limitations as part of your interpretation.";
-    messages.push({ role: "user", content: text, timestamp: new Date().toISOString() });
-    messages.push({ role: "assistant", content: answer, timestamp: new Date().toISOString() });
+    const answer = await chatService.generateAssistantResponse([
+      ...messages,
+      { role: "user", content: text }
+    ]);
+    const timestamp = new Date().toISOString();
+    messages.push({ role: "user", content: text, timestamp });
+    messages.push({ role: "assistant", content: answer, timestamp });
 
     const result = await db.query(
       "UPDATE conversations SET messages=$3, updated_at=NOW() WHERE id=$1 AND user_id=$2 RETURNING *",
@@ -67,6 +71,9 @@ exports.message = async (req, res) => {
     );
     return res.json({ message: answer, conversation: result.rows[0] });
   } catch (error) {
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ error: error.message });
+    }
     console.error("Chat processing failed:", error.message);
     return res.status(500).json({ error: "Unable to process the chat message." });
   }

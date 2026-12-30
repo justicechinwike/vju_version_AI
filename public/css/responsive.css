@@ -1,0 +1,699 @@
+* {
+  min-width: 0;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #63dff5;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+body {
+  min-height: 100vh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sidebar {
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.dashboard-page .workspace {
+  height: auto;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr auto;
+}
+
+.topbar {
+  min-width: 0;
+  gap: 8px;
+}
+
+.tools button {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.tools .search {
+  min-width: 38px;
+}
+
+.dashboard-grid {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: minmax(190px, auto) minmax(150px, auto) minmax(175px, auto) minmax(135px, auto);
+  grid-template-areas:
+    "core hero feed"
+    "agents agents quick"
+    "monitor timeline memory"
+    "monitor llm llm";
+  align-content: start;
+  overflow: visible;
+}
+
+.ai-core { grid-area: core; }
+.hero { grid-area: hero; min-height: 190px; }
+.intelligence { grid-area: feed; }
+.agents { grid-area: agents; }
+.quick { grid-area: quick; }
+.system-monitor { grid-area: monitor; }
+.timeline { grid-area: timeline; }
+.memory { grid-area: memory; }
+.llm { grid-area: llm; }
+
+.panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.panel h2 {
+  min-height: 34px;
+  height: auto;
+  line-height: 1.35;
+  font-size: clamp(8px, 0.72vw, 10px);
+}
+
+nav a {
+  min-height: 38px;
+  height: auto;
+}
+
+.core-list button {
+  min-height: 32px;
+  height: auto;
+}
+
+.core-list i {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  font-size: clamp(8px, 0.72vw, 11px);
+}
+
+.agent-grid button {
+  min-height: 48px;
+  height: auto;
+}
+
+.agent-grid i {
+  flex: 0 0 clamp(26px, 2.5vw, 34px);
+  width: clamp(26px, 2.5vw, 34px);
+  height: clamp(26px, 2.5vw, 34px);
+  font-size: clamp(10px, 1vw, 14px);
+}
+
+.llm button {
+  min-height: 40px;
+  height: auto;
+}
+
+.llm i {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  font-size: clamp(8px, 0.75vw, 11px);
+}
+
+.gauge {
+  position: relative;
+  width: clamp(54px, 6vw, 72px);
+  height: clamp(54px, 6vw, 72px);
+}
+
+.gauge:before {
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+}
+
+.memory dl {
+  float: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 10px 8px;
+}
+
+.memory>a {
+  float: none;
+  width: auto;
+}
+
+.command-bar {
+  min-height: 55px;
+  height: auto;
+  gap: 10px;
+}
+
+.command-bar>button {
+  min-height: 40px;
+}
+
+.page {
+  width: min(100%, 1100px);
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.page > .workspace article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.chat-history {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.chat-history button,
+.conversation-item {
+  min-height: 42px;
+  cursor: pointer;
+}
+
+.conversation-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #17384d;
+  padding: 10px;
+  background: transparent;
+  color: #d8e9f7;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.chat-shell {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.messages {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.chat-shell form {
+  min-width: 0;
+}
+
+.chat-shell form input {
+  min-width: 0;
+}
+
+.chat-shell form button {
+  min-width: 72px;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) and (min-width: 821px) {
+  .sidebar {
+    width: 76px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .brand div:last-child {
+    display: none;
+  }
+
+  .sidebar nav a {
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .sidebar nav a span {
+    font-size: 15px;
+  }
+
+  .voice-status {
+    height: auto;
+    margin: auto 0 10px;
+    padding-top: 8px;
+  }
+
+  .voice-status span,
+  .voice-status small,
+  .voice-status i {
+    display: none;
+  }
+
+  .voice-status button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .focus-button {
+    height: 40px;
+    font-size: 0;
+  }
+
+  .focus-button:before {
+    content: "⚡";
+    font-size: 16px;
+  }
+
+  .dashboard-page .workspace {
+    margin-left: 76px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(145px, auto);
+    grid-template-areas:
+      "core core"
+      "hero hero"
+      "feed feed"
+      "agents agents"
+      "quick quick"
+      "monitor timeline"
+      "memory llm";
+  }
+
+  .hero {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto;
+    gap: 8px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid #18344a;
+    overflow: visible;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .sidebar nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .sidebar nav a {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding: 0 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .sidebar nav a span {
+    font-size: 12px;
+  }
+
+  .voice-status {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .voice-status span,
+  .voice-status small,
+  .voice-status i {
+    display: none;
+  }
+
+  .voice-status button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .focus-button {
+    grid-column: 3;
+    grid-row: 1;
+    width: 44px;
+    height: 42px;
+    font-size: 0;
+  }
+
+  .focus-button:before {
+    content: "⚡";
+    font-size: 16px;
+  }
+
+  .dashboard-page .workspace {
+    min-height: 0;
+    margin-left: 0;
+  }
+
+  .topbar {
+    min-height: 58px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .topbar time {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .topbar .status {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .topbar .tools {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    padding-bottom: 8px;
+  }
+
+  .tools .search {
+    width: auto;
+    flex: 1 1 100px;
+    text-align: left;
+  }
+
+  .tools .search span {
+    display: inline;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(145px, auto);
+    grid-template-areas:
+      "core core"
+      "hero hero"
+      "feed feed"
+      "agents agents"
+      "quick quick"
+      "monitor timeline"
+      "memory llm";
+  }
+
+  .hero {
+    min-height: 230px;
+  }
+
+  .command-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 8px 12px;
+  }
+
+  .history-users {
+    display: none;
+  }
+
+  .command-bar #talkButton {
+    width: 100%;
+  }
+
+  .briefing {
+    width: 100%;
+  }
+
+  .chat-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .chat-history {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid #17384d;
+    overflow: hidden;
+  }
+
+  .chat-history h1 {
+    display: none;
+  }
+
+  .chat-history>a {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .chat-history #newChat {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+  }
+
+  .chat-history #conversationList {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  .chat-history .conversation-item {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 220px;
+    border: 1px solid #17384d;
+    border-radius: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 8px 10px;
+  }
+
+  .topbar .status {
+    font-size: 8px;
+  }
+
+  .topbar time {
+    margin-left: auto;
+  }
+
+  .topbar time strong {
+    font-size: 15px;
+  }
+
+  .topbar .tools {
+    width: 100%;
+    gap: 5px;
+    padding: 0 0 2px;
+  }
+
+  .tools button {
+    min-width: 38px;
+    min-height: 40px;
+  }
+
+  .tools .search {
+    width: auto;
+  }
+
+  .tools .search span {
+    display: inline;
+  }
+
+  .operator {
+    margin-left: auto;
+    padding-left: 34px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "core"
+      "hero"
+      "feed"
+      "agents"
+      "quick"
+      "monitor"
+      "timeline"
+      "memory"
+      "llm";
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .panel {
+    min-height: 130px;
+  }
+
+  .hero {
+    min-height: 220px;
+  }
+
+  .hero-title strong {
+    font-size: clamp(21px, 8vw, 30px);
+    letter-spacing: 0.18em;
+  }
+
+  .orbital {
+    width: min(230px, 78vw);
+  }
+
+  .ring-two {
+    width: min(210px, 70vw);
+    height: min(210px, 70vw);
+  }
+
+  .agent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agent-grid strong {
+    font-size: clamp(8px, 2.7vw, 10px);
+  }
+
+  .core-list button {
+    min-height: 38px;
+  }
+
+  .core-list strong,
+  .intelligence article strong,
+  .agent-grid strong {
+    font-size: 10px;
+  }
+
+  .core-list small,
+  .intelligence article small,
+  .agent-grid small {
+    font-size: 9px;
+  }
+
+  .quick a {
+    min-height: 34px;
+    height: auto;
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .system-monitor {
+    min-height: 135px;
+  }
+
+  .gauge {
+    width: 64px;
+    height: 64px;
+  }
+
+  .gauge:before {
+    width: 48px;
+    height: 48px;
+  }
+
+  .memory-chart {
+    height: 68px;
+  }
+
+  .command-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    gap: 6px;
+    padding: 7px 8px;
+  }
+
+  .command-bar>button {
+    min-width: 0;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .command-bar #talkButton {
+    font-size: 9px;
+  }
+
+  .chat-shell header {
+    min-height: 52px;
+    padding: 0 12px;
+  }
+
+  .messages {
+    padding: 12px;
+  }
+
+  .messages article {
+    max-width: 100%;
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .chat-shell form {
+    padding: 8px;
+  }
+
+  .chat-shell form input {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .chat-shell form button {
+    min-width: 64px;
+    height: 44px;
+    padding: 0 12px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page > .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page > .workspace article {
+    min-height: 180px;
+  }
+}

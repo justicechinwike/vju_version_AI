@@ -84,6 +84,8 @@ router.patch("/notifications/:id/read", requireAuth, notificationController.read
 router.delete("/notifications/:id", requireAuth, notificationController.remove);
 
 // Voice APIs.
+router.get("/voice/status", requireAuth, voiceController.status);
+router.post("/voice/live-sessions", requireAuth, voiceController.createLiveSession);
 router.get("/voice/preferences", requireAuth, voiceController.get);
 router.put("/voice/preferences", requireAuth, voiceController.update);
 
